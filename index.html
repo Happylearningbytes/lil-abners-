@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c9151e" />
+  <meta name="description" content="Burgers, Kebabs, Fish and Chips, late-night kiwi classics and the famous Yokum Burger." />
+  <title>Lil Abners | Papatoetoe & Papakura</title>
+  <style>
+    :root {
+      --red: #c9151e;
+      --red-dark: #9e1017;
+      --ink: #161616;
+      --muted: #68625e;
+      --cream: #f4efe6;
+      --paper: #fffdf8;
+      --line: #dfd6c9;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(28, 20, 16, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(201, 21, 30, .08), transparent 26rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .73rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 9px; background: currentColor; }
+    .section-title { margin: 10px 0 0; max-width: 720px; font-size: clamp(2rem, 4vw, 4.4rem); line-height: .98; letter-spacing: -.055em; }
+    .section-copy { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 1.05rem; }
+
+    .announcement {
+      background: var(--ink); color: white; text-align: center; padding: 9px 16px;
+      font-size: .78rem; font-weight: 800; letter-spacing: .06em;
+    }
+    .announcement span { color: #ffb8bc; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(22, 22, 22, .08);
+      background: rgba(255, 253, 248, .91);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: white;
+      display: grid; place-items: center; box-shadow: inset 0 -5px 0 rgba(0,0,0,.12);
+      transform: rotate(-4deg);
+    }
+    .brand-mark svg { width: 27px; height: 27px; }
+    .wordmark { line-height: .9; font-weight: 1000; font-style: italic; font-size: 1.3rem; letter-spacing: -.06em; text-transform: uppercase; }
+    .wordmark small { display: block; margin-top: 5px; font-size: .55rem; letter-spacing: .15em; font-style: normal; color: var(--muted); }
+    .desktop-nav { display: flex; align-items: center; gap: 26px; font-size: .88rem; font-weight: 800; }
+    .desktop-nav a:not(.nav-cta) { position: relative; }
+    .desktop-nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; background: var(--red); transition: .2s; }
+    .desktop-nav a:not(.nav-cta):hover::after { right: 0; }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 999px; padding: 13px 20px;
+      font-weight: 900; font-size: .9rem; transition: .18s ease; cursor: pointer;
+    }
+    .nav-cta, .button-primary { background: var(--red); color: white; box-shadow: 0 8px 24px rgba(201, 21, 30, .25); }
+    .nav-cta:hover, .button-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .button-secondary { background: transparent; border-color: var(--ink); }
+    .button-secondary:hover { background: var(--ink); color: white; }
+    .menu-toggle { display: none; border: 0; background: none; padding: 8px; }
+    .menu-toggle span { width: 25px; height: 2px; display: block; background: var(--ink); margin: 5px 0; }
+
+    .hero { padding: 54px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 64px; }
+    .hero h1 { margin: 18px 0 18px; font-size: clamp(3.7rem, 7vw, 7.4rem); line-height: .83; letter-spacing: -.075em; text-transform: uppercase; }
+    .hero h1 .red { color: var(--red); }
+    .hero-lead { max-width: 610px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .trust-line { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; font-size: .82rem; font-weight: 850; }
+    .trust-line span { display: inline-flex; align-items: center; gap: 7px; }
+    .trust-line i { width: 7px; height: 7px; background: var(--red); border-radius: 99px; }
+
+    .hero-visual { position: relative; min-height: 570px; }
+    .photo-placeholder {
+      position: absolute; inset: 25px 20px 25px 30px; border-radius: 30px;
+      border: 2px dashed rgba(22,22,22,.35);
+      background:
+        linear-gradient(135deg, rgba(201,21,30,.15), transparent 46%),
+        repeating-linear-gradient(45deg, rgba(22,22,22,.025) 0 12px, transparent 12px 24px),
+        var(--cream);
+      display: grid; place-items: center; text-align: center; padding: 35px;
+      overflow: hidden;
+    }
+    .photo-placeholder::before {
+      content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%;
+      border: 62px solid rgba(201,21,30,.08); right: -95px; top: -70px;
+    }
+    .placeholder-inner { position: relative; z-index: 1; }
+    .placeholder-icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%; background: var(--red); color: white; display: grid; place-items: center; }
+    .placeholder-icon svg { width: 38px; height: 38px; }
+    .placeholder-inner strong { font-size: 1.2rem; display: block; }
+    .placeholder-inner p { margin: 7px auto 0; max-width: 260px; color: var(--muted); font-size: .9rem; }
+    .stamp {
+      position: absolute; right: -10px; bottom: 26px; z-index: 3; width: 155px; height: 155px; border-radius: 50%;
+      background: var(--ink); color: white; display: grid; place-items: center; text-align: center;
+      border: 6px solid var(--paper); transform: rotate(7deg); box-shadow: var(--shadow);
+      text-transform: uppercase; font-size: .8rem; font-weight: 950; letter-spacing: .1em;
+    }
+    .stamp b { display: block; color: #ff747b; font-size: 1.45rem; letter-spacing: -.02em; }
+    .visual-label {
+      position: absolute; left: 0; top: 0; z-index: 4; background: white; border: 1px solid var(--line); padding: 13px 17px;
+      border-radius: 12px; box-shadow: var(--shadow); font-size: .8rem; font-weight: 900;
+    }
+
+    .marquee { background: var(--red); color: white; overflow: hidden; transform: rotate(-1deg); margin: 7px -10px 0; }
+    .marquee-track { display: flex; gap: 36px; width: max-content; padding: 16px 0; animation: marquee 22s linear infinite; }
+    .marquee span { font-weight: 1000; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+    .marquee span::after { content: "✦"; margin-left: 36px; color: rgba(255,255,255,.65); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    section { padding: 98px 0; }
+    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .story-card { background: var(--ink); color: white; border-radius: 26px; padding: 34px; position: sticky; top: 110px; }
+    .story-card .big { color: #ff858b; font-size: clamp(3.6rem, 7vw, 6.3rem); font-weight: 1000; line-height: .8; letter-spacing: -.07em; }
+    .story-card p { color: rgba(255,255,255,.72); margin-bottom: 0; }
+    .story-copy p { color: var(--muted); font-size: 1.08rem; }
+    .story-copy p:first-of-type { font-size: 1.4rem; color: var(--ink); font-weight: 720; }
+    .feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .mini-feature { padding: 18px; border: 1px solid var(--line); border-radius: 15px; font-size: .83rem; font-weight: 850; background: white; }
+    .mini-feature span { display: block; color: var(--red); margin-bottom: 5px; font-size: 1.2rem; }
+
+    .menu-section { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .menu-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+    .filter { border: 1px solid #cfc4b7; background: rgba(255,255,255,.55); border-radius: 99px; padding: 9px 14px; font-weight: 850; cursor: pointer; }
+    .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+    .menu-item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: .2s; display: flex; flex-direction: column; min-height: 260px; }
+    .menu-item:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .menu-photo { height: 112px; border: 1.5px dashed #bfb3a5; border-radius: 13px; display: grid; place-items: center; color: #7c746c; font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 900; background: #f1ebe2; }
+    .menu-item h3 { margin: 17px 0 7px; font-size: 1.22rem; }
+    .menu-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .menu-meta { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .menu-tag { font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; color: var(--red); font-weight: 950; }
+    .menu-price { font-size: .78rem; color: var(--muted); font-weight: 800; }
+    .menu-note { margin-top: 22px; color: var(--muted); font-size: .8rem; }
+
+    .locations-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 42px; }
+    .location-card { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 8px 30px rgba(28,20,16,.07); }
+    .location-top { height: 210px; background: var(--ink); color: white; position: relative; display: grid; place-items: center; overflow: hidden; }
+    .location-top::before, .location-top::after { content: ""; position: absolute; border-radius: 50%; border: 42px solid rgba(255,255,255,.06); }
+    .location-top::before { width: 220px; height: 220px; left: -90px; top: -120px; }
+    .location-top::after { width: 180px; height: 180px; right: -65px; bottom: -95px; }
+    .location-top .pin { width: 55px; height: 55px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); display: grid; place-items: center; }
+    .location-top .pin::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: white; }
+    .location-body { padding: 28px; }
+    .location-body h3 { margin: 0; font-size: 1.8rem; letter-spacing: -.04em; }
+    .location-sub { color: var(--muted); margin: 6px 0 22px; }
+    .location-info { display: grid; gap: 10px; font-size: .9rem; }
+    .location-info div { display: grid; grid-template-columns: 85px 1fr; gap: 12px; }
+    .location-info b { font-size: .75rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .location-actions a { border-radius: 99px; border: 1px solid var(--line); padding: 10px 13px; font-size: .78rem; font-weight: 900; }
+    .location-actions a:hover { border-color: var(--red); color: var(--red); }
+    .location-actions .order { background: var(--red); color: white; border-color: var(--red); }
+    .location-actions .order:hover { color: white; background: var(--red-dark); }
+
+    .reviews { background: var(--ink); color: white; overflow: hidden; }
+    .reviews .eyebrow { color: #ff858b; }
+    .reviews .section-copy { color: rgba(255,255,255,.65); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .review-card { border: 1px solid rgba(255,255,255,.15); border-radius: 19px; padding: 26px; background: rgba(255,255,255,.04); }
+    .stars { color: #ff858b; letter-spacing: .15em; }
+    .review-card blockquote { margin: 17px 0; font-size: 1.05rem; line-height: 1.55; }
+    .review-card footer { color: rgba(255,255,255,.56); font-size: .78rem; }
+
+    .gallery-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-template-rows: 210px 210px; gap: 14px; margin-top: 40px; }
+    .gallery-slot { border: 2px dashed #beb3a7; border-radius: 17px; background: var(--cream); display: grid; place-items: center; text-align: center; color: var(--muted); padding: 22px; font-size: .8rem; font-weight: 850; }
+    .gallery-slot:first-child { grid-row: span 2; }
+    .gallery-slot b { color: var(--ink); display: block; margin-bottom: 5px; }
+
+    .cta-block { background: var(--red); color: white; border-radius: 28px; padding: clamp(32px, 7vw, 75px); display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 30px; position: relative; overflow: hidden; }
+    .cta-block::after { content: ""; width: 300px; height: 300px; position: absolute; right: -120px; top: -130px; border-radius: 50%; border: 70px solid rgba(255,255,255,.09); }
+    .cta-block h2 { margin: 0; font-size: clamp(2.5rem, 5vw, 5rem); line-height: .92; letter-spacing: -.06em; text-transform: uppercase; }
+    .cta-block p { color: rgba(255,255,255,.8); max-width: 570px; }
+    .cta-buttons { display: grid; gap: 10px; position: relative; z-index: 1; }
+    .cta-buttons a { background: white; color: var(--ink); border-radius: 99px; padding: 15px 19px; text-align: center; font-weight: 950; }
+    .cta-buttons a:hover { transform: translateY(-2px); }
+
+    footer.site-footer { padding: 40px 0 110px; border-top: 1px solid var(--line); }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; }
+    .footer-grid h4 { margin: 0 0 13px; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-grid p, .footer-grid a { color: var(--muted); font-size: .86rem; }
+    .footer-grid a { display: block; margin: 6px 0; }
+    .footer-grid a:hover { color: var(--red); }
+    .legal { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .75rem; }
+
+    .mobile-order-bar { display: none; }
+    .mobile-drawer { display: none; }
+    .toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 99px; padding: 12px 18px; font-size: .82rem; font-weight: 850; transition: .2s; z-index: 80; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 920px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: block; }
+      .hero-grid, .intro-grid, .cta-block { grid-template-columns: 1fr; }
+      .hero { padding-top: 38px; }
+      .hero-grid { gap: 34px; }
+      .hero-visual { min-height: 430px; }
+      .photo-placeholder { inset: 8px 8px 15px; }
+      .stamp { width: 125px; height: 125px; right: -2px; bottom: 4px; font-size: .66rem; }
+      .stamp b { font-size: 1.15rem; }
+      .story-card { position: static; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 180px 180px; }
+      .gallery-slot:first-child { grid-column: span 2; grid-row: auto; }
+      .cta-buttons { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .mobile-drawer {
+        display: flex; position: fixed; inset: 0; z-index: 60; background: var(--paper); padding: 24px;
+        flex-direction: column; transform: translateX(100%); transition: .25s ease;
+      }
+      .mobile-drawer.open { transform: translateX(0); }
+      .drawer-top { display: flex; justify-content: space-between; align-items: center; }
+      .drawer-close { border: 0; background: none; font-size: 2rem; }
+      .drawer-links { display: grid; gap: 20px; margin-top: 60px; font-size: 2.1rem; font-weight: 950; letter-spacing: -.05em; }
+      .drawer-links a:last-child { color: var(--red); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .announcement { font-size: .69rem; }
+      .nav { min-height: 67px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .wordmark { font-size: 1.1rem; }
+      .hero { padding-bottom: 62px; }
+      .hero h1 { font-size: clamp(3.5rem, 17vw, 5rem); }
+      .hero-actions .button { flex: 1 1 auto; }
+      .hero-visual { min-height: 370px; }
+      section { padding: 74px 0; }
+      .feature-row { grid-template-columns: 1fr; }
+      .menu-head { align-items: start; flex-direction: column; }
+      .filters { justify-content: flex-start; }
+      .menu-grid, .locations-grid { grid-template-columns: 1fr; }
+      .menu-item { min-height: 235px; }
+      .gallery-grid { display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(4, 180px); }
+      .gallery-slot:first-child { grid-column: auto; }
+      .cta-buttons { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .legal { flex-direction: column; }
+      .mobile-order-bar {
+        position: fixed; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; z-index: 45;
+        left: 10px; right: 10px; bottom: 10px; padding: 7px; border: 1px solid rgba(22,22,22,.1); border-radius: 18px;
+        background: rgba(255,253,248,.95); backdrop-filter: blur(16px); box-shadow: 0 15px 40px rgba(0,0,0,.18);
+      }
+      .mobile-order-bar a { text-align: center; padding: 12px 8px; border-radius: 12px; font-size: .76rem; font-weight: 950; }
+      .mobile-order-bar a:first-child { background: var(--red); color: white; }
+      .mobile-order-bar a:last-child { background: var(--ink); color: white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">PAPATOETOE + PAPAKURA <span>•</span> DELIVERY + PICKUP <span>•</span> OPEN LATE</div>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="Lil Abners home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 16h16"/><path d="M5 16v2h14v-2"/><path d="M8 7h.01M12 5h.01M16 7h.01"/></svg>
+        </span>
+        <span class="wordmark">Lil Abners<small>Papatoetoe · Papakura</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#story">Our story</a>
+        <a href="#menu">Favourites</a>
+        <a href="#locations">Locations</a>
+        <a href="#gallery">Photos</a>
+        <a class="nav-cta" href="#locations">Order now</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="wordmark">Lil Abners<small>Papatoetoe · Papakura</small></span>
+      <button class="drawer-close" aria-label="Close menu">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#story">Our story</a>
+      <a href="#menu">Favourites</a>
+      <a href="#locations">Locations</a>
+      <a href="#gallery">Photos</a>
+      <a href="#locations">Order now →</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">A South Auckland original</span>
+          <h1>Big feeds.<br><span class="red">Made Fresh</span></h1>
+          <p class="hero-lead">Burgers, kebabs, fish and chips, rolls and late-night comfort food. Home of the local favourite Yokum Burger.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#locations">Choose a location</a>
+            <a class="button button-secondary" href="#menu">See the favourites</a>
+          </div>
+          <div class="trust-line" aria-label="Key business highlights">
+            <span><i></i> Two South Auckland stores</span>
+            <span><i></i> Delivery + pickup</span>
+            <span><i></i> Serving locals for decades</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Photo placeholder">
+          <div class="visual-label">SIGNATURE FOOD PHOTO</div>
+          <div class="photo-placeholder">
+            <div class="placeholder-inner">
+              <div class="placeholder-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>
+              </div>
+              <strong>Lil Abners signature food</strong>
+              <p>Fresh photography from the Lil Abners team can be added here.</p>
+            </div>
+          </div>
+          <div class="stamp">Home of the <b>Yokum</b> Burger</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Yokum burgers</span><span>Chicken kebabs</span><span>Fish & chips</span><span>Steak & egg</span><span>Late-night feeds</span><span>Milkshakes</span>
+        <span>Yokum burgers</span><span>Chicken kebabs</span><span>Fish & chips</span><span>Steak & egg</span><span>Late-night feeds</span><span>Milkshakes</span>
+      </div>
+    </div>
+
+    <section id="story">
+      <div class="wrap intro-grid">
+        <div class="story-card">
+          <div class="big">LOCAL</div>
+          <h2>Built into South Auckland takeaway culture.</h2>
+          <p>The Papatoetoe shop has been part of Great South Road for decades, known for fish and chips, burgers and other Kiwi takeaway classics.</p>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">A South Auckland takeaway tradition</span>
+          <h2 class="section-title">Old-school takeaway character. A cleaner way to order.</h2>
+          <p>For decades, Lil Abners has been part of the local rhythm: generous takeaway meals, familiar favourites and late-night service.</p>
+          <p>Now you can choose your nearest store, call, get directions or order through Uber Eats and DoorDash</p>
+          <div class="feature-row">
+            <div class="mini-feature"><span>01</span>One familiar brand across both locations</div>
+            <div class="mini-feature"><span>02</span>Fast access to delivery, directions and calls</div>
+            <div class="mini-feature"><span>03</span>Fresh food, storefront and team photography</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="wrap">
+        <div class="menu-head">
+          <div>
+            <span class="eyebrow">The crowd favourites</span>
+          
+          </div>
+          <div class="filters" aria-label="Menu filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="burgers">Burgers</button>
+            <button class="filter" data-filter="kebabs">Kebabs</button>
+            <button class="filter" data-filter="classics">Classics</button>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-item" data-category="burgers">
+            <div class="menu-photo">Yokum Burger</div>
+            <h3>Yokum Burger</h3>
+            <p>The signature local favourite.</p>
+            <div class="menu-meta"><span class="menu-tag">Signature</span><span class="menu-price">See live menu</span></div>
+          </article>
+          <article class="menu-item" data-category="kebabs">
+            <div class="menu-photo">Chicken Kebab</div>
+            <h3>Chicken Kebab</h3>
+            <p>Chicken, salad and sauces wrapped in toasted pita. Available on its own or as a combo.</p>
+            <div class="menu-meta"><span class="menu-tag">Popular</span><span class="menu-price">See live menu</span></div>
+          </article>
+          <article class="menu-item" data-category="classics">
+            <div class="menu-photo">Fish & Chips</div>
+            <h3>Fish & Chips</h3>
+            <p>A straight-up takeaway classic with hot chips and battered fish.</p>
+            <div class="menu-meta"><span class="menu-tag">Classic</span><span class="menu-price">See live menu</span></div>
+          </article>
+          <article class="menu-item" data-category="burgers">
+            <div class="menu-photo">Steak & Egg Burger</div>
+            <h3>Steak & Egg Burger</h3>
+            <p>Rump steak, meat patty and egg with salad and sauce on a soft bun.</p>
+            <div class="menu-meta"><span class="menu-tag">Big feed</span><span class="menu-price">See live menu</span></div>
+          </article>
+          <article class="menu-item" data-category="classics">
+            <div class="menu-photo">On the Go Meal</div>
+            <h3>On the Go</h3>
+            <p>A generous chicken or mixed meal built for sharing </p>
+            <div class="menu-meta"><span class="menu-tag">Family meal</span><span class="menu-price">See live menu</span></div>
+          </article>
+          <article class="menu-item" data-category="classics">
+            <div class="menu-photo">Chicken Roll</div>
+            <h3>Chicken Roll</h3>
+            <p>Roast chicken, stuffing and mayo in a soft sesame seed roll.</p>
+            <div class="menu-meta"><span class="menu-tag">Old-school</span><span class="menu-price">See live menu</span></div>
+          </article>
+        </div>
+        <p class="menu-note">Menu items, availability and pricing may vary by location and ordering platform.</p>
+      </div>
+    </section>
+
+    <section id="locations">
+      <div class="wrap">
+        <span class="eyebrow">Pick your local</span>
+        <h2 class="section-title">Two locations. One familiar feed.</h2>
+        <p class="section-copy">Choose Papatoetoe or Papakura for delivery, pickup, directions or a quick call.</p>
+
+        <div class="locations-grid">
+          <article class="location-card">
+            <div class="location-top"><div class="pin"></div></div>
+            <div class="location-body">
+              <h3>Papatoetoe</h3>
+              <p class="location-sub">The original Great South Road local.</p>
+              <div class="location-info">
+                <div><b>Address</b><span>320 Great South Road, Papatoetoe, Auckland 2025</span></div>
+                <div><b>Phone</b><a href="tel:+6492786506">09 278 6506</a></div>
+                <div><b>Hours</b><span>Late-night trading. Check live ordering platforms for today’s hours.</span></div>
+              </div>
+              <div class="location-actions">
+                <a class="order" target="_blank" rel="noopener" href="https://www.ubereats.com/nz/store/lil-abners-papatoetoe/0nTd-dd_RGmBonFEAlSndw">Uber Eats</a>
+                <a target="_blank" rel="noopener" href="https://www.doordash.com/en-NZ/store/lil-abners-25282862/">DoorDash</a>
+                <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lil+Abners+320+Great+South+Road+Papatoetoe">Directions</a>
+                <a href="tel:+6492786506">Call</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <div class="location-top"><div class="pin"></div></div>
+            <div class="location-body">
+              <h3>Papakura</h3>
+              <p class="location-sub">Lil Abners in Papakura town centre.</p>
+              <div class="location-info">
+                <div><b>Address</b><span>265–271 Great South Road, Papakura, Auckland 2110</span></div>
+                <div><b>Phone</b><a href="tel:+6492986786">09 298 6786</a></div>
+                <div><b>Hours</b><span>Open daily with later weekend hours. Check live ordering platforms for today’s hours.</span></div>
+              </div>
+              <div class="location-actions">
+                <a class="order" target="_blank" rel="noopener" href="https://www.ubereats.com/nz/store/lil-abners-papakura/hRA-yFhjUcOO0710GqlXGQ">Uber Eats</a>
+                <a target="_blank" rel="noopener" href="https://www.doordash.com/en-NZ/store/lil-abners-25280262/">DoorDash</a>
+                <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lil+Abners+271+Great+South+Road+Papakura">Directions</a>
+                <a href="tel:+6492986786">Call</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap">
+        <span class="eyebrow">Why locals come back</span>
+        <h2 class="section-title">Familiar favourites, generous feeds and late-night convenience.</h2>
+        <p class="section-copy">From the Yokum Burger to kebabs, chips and classic takeaway meals, Lil Abners has built its name on food that locals recognise.</p>
+        <div class="review-grid">
+          <article class="review-card"><div class="stars">LOCAL FAVOURITE</div><blockquote>The Yokum Burger is the signature order people tell first-timers to try.</blockquote><footer>Home of the Yokum Burger</footer></article>
+          <article class="review-card"><div class="stars">KEBABS + CHIPS</div><blockquote>Chicken kebabs, sauces and hot chips make an easy go-to feed.</blockquote><footer>Available for delivery and pickup</footer></article>
+          <article class="review-card"><div class="stars">OPEN LATE</div><blockquote>A proper South Auckland takeaway feed when the late-night craving hits.</blockquote><footer>Papatoetoe and Papakura</footer></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <span class="eyebrow">The food, shops and people</span>
+        <h2 class="section-title">A closer look at Lil Abners.</h2>
+        <div class="gallery-grid">
+          <div class="gallery-slot"><div><b>Hero food shot</b>Yokum Burger, chips and drink on branded counter paper</div></div>
+          <div class="gallery-slot"><div><b>Papatoetoe storefront</b>Day or evening exterior</div></div>
+          <div class="gallery-slot"><div><b>Papakura team</b>Natural behind-the-counter photo</div></div>
+          <div class="gallery-slot"><div><b>Chicken kebab</b>Close crop with sauces visible</div></div>
+          <div class="gallery-slot"><div><b>Late-night counter</b>Show the real local atmosphere</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta-block">
+          <div>
+            <h2>Choose your local.</h2>
+            <p>Order delivery through the platform you already use, or call ahead and pick up from Papatoetoe or Papakura.</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="https://www.ubereats.com/nz/store/lil-abners-papatoetoe/0nTd-dd_RGmBonFEAlSndw" target="_blank" rel="noopener">Order Papatoetoe</a>
+            <a href="https://www.ubereats.com/nz/store/lil-abners-papakura/hRA-yFhjUcOO0710GqlXGQ" target="_blank" rel="noopener">Order Papakura</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 16h16"/><path d="M5 16v2h14v-2"/></svg></span><span class="wordmark">Lil Abners<small>Papatoetoe · Papakura</small></span></div>
+          <p>A South Auckland takeaway favourite serving burgers, kebabs, fish and chips and late-night classics.</p>
+        </div>
+        <div><h4>Locations</h4><a href="#locations">Papatoetoe</a><a href="#locations">Papakura</a><a href="https://www.google.com/maps/search/?api=1&query=Lil+Abners+Auckland" target="_blank" rel="noopener">Google Maps</a></div>
+        <div><h4>Order & social</h4><a href="https://www.ubereats.com/nz/search?q=Lil%20Abners" target="_blank" rel="noopener">Uber Eats</a><a href="https://www.doordash.com/en-NZ/business/lil-abners-11684673/" target="_blank" rel="noopener">DoorDash</a><a href="https://www.facebook.com/p/Yokum-Burgers-Auckland-100063481872831/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div class="legal"><span>© 2026 Lil Abners.</span><span>Menu items, hours and availability may change.</span></div>
+    </div>
+  </footer>
+
+  <div class="mobile-order-bar" aria-label="Quick order links">
+    <a href="https://www.ubereats.com/nz/store/lil-abners-papatoetoe/0nTd-dd_RGmBonFEAlSndw" target="_blank" rel="noopener">Papatoetoe order</a>
+    <a href="https://www.ubereats.com/nz/store/lil-abners-papakura/hRA-yFhjUcOO0710GqlXGQ" target="_blank" rel="noopener">Papakura order</a>
+  </div>
+  <div class="toast" role="status" aria-live="polite">Opening the live ordering page…</div>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const drawer = document.querySelector('.mobile-drawer');
+    const drawerClose = document.querySelector('.drawer-close');
+    const drawerLinks = document.querySelectorAll('.drawer-links a');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
+    }
+    menuToggle.addEventListener('click', () => setDrawer(true));
+    drawerClose.addEventListener('click', () => setDrawer(false));
+    drawerLinks.forEach(link => link.addEventListener('click', () => setDrawer(false)));
+
+    const filters = document.querySelectorAll('.filter');
+    const items = document.querySelectorAll('.menu-item');
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        items.forEach(item => {
+          const show = filter === 'all' || item.dataset.category === filter;
+          item.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const toast = document.querySelector('.toast');
+    document.querySelectorAll('a[href*="ubereats"], a[href*="doordash"]').forEach(link => {
+      link.addEventListener('click', () => {
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1400);
+      });
+    });
+  </script>
+</body>
+</html>
